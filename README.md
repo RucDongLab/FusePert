@@ -21,7 +21,23 @@ The [FusePert tutorials](https://fusepert.readthedocs.io/en/latest/) include wor
 
 ## Installation
 
-Use Python 3.11 or later in a dedicated environment. For GPU training, install a compatible build of PyTorch first. To install FusePert from source, run
+Use Python 3.11 or later in a dedicated environment. For GPU training, install a PyTorch build compatible with your CUDA environment first. Choose one of the methods below.
+
+### Install from the wheel (recommended)
+
+Open [fusepert-1.2.0-py3-none-any.whl](./fusepert-1.2.0-py3-none-any.whl) and select **Download raw file**. In the directory containing the downloaded wheel, run
+
+```bash
+python -m pip install ./fusepert-1.2.0-py3-none-any.whl
+```
+
+To include JupyterLab and the network analysis tools, use this command instead.
+
+```bash
+python -m pip install "./fusepert-1.2.0-py3-none-any.whl[notebooks,networks]"
+```
+
+### Install from source
 
 ```bash
 git clone https://github.com/RucDongLab/FusePert.git
@@ -29,9 +45,9 @@ cd FusePert
 python -m pip install .
 ```
 
-For Jupyter notebooks and network analysis, run `python -m pip install ".[notebooks,networks]"` in the repository root. The [project configuration](pyproject.toml) lists the full dependencies and the optional `discovery` and `viewer` extras.
+For the notebook and network analysis dependencies, replace the last command with `python -m pip install ".[notebooks,networks]"`.
 
-The package includes the GEARS gene vocabulary. Download expression datasets, split files and biological priors separately from [Data and downloads](https://fusepert.readthedocs.io/en/latest/downloads.html).
+The package includes the GEARS gene vocabulary. See the [data setup guide](https://fusepert.readthedocs.io/en/latest/installation.html) for datasets and biological priors and [Data and downloads](https://fusepert.readthedocs.io/en/latest/downloads.html) for split files and example notebooks.
 
 ### Check the installation
 
